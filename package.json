@@ -1,0 +1,14 @@
+{
+  "name": "dental-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de la clínica dental (plantilla ImpactWere) con chat de citas y panel del bot de WhatsApp funcionando en el navegador",
+  "scripts": {
+    "construir": "node fuente/construir.mjs",
+    "ver": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
