@@ -1,5 +1,5 @@
 // El bot de la clínica funcionando dentro del navegador (sin servidor), para GitHub Pages.
-// Es el MISMO código que el bot de verdad (Plantillas/Clínica dental/Bot/src): aquí solo se cambian el disco
+// Es el MISMO código que el bot de verdad (Plantillas/Clínica_dental/BOT_dental-bot/src): aquí solo se cambian el disco
 // (localStorage) y el servidor (las llamadas /api/... del panel se atienden en esta misma página).
 // La web y el panel comparten los datos: una cita pedida en el chat de la web aparece en el panel.
 import * as app from 'bot/app.js';

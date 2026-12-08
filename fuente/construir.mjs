@@ -1,8 +1,8 @@
 // Construye lo que publica GitHub Pages a partir del bot dental:
-//   js/bot.js         el motor del bot (mismo código que Plantillas/Clínica dental/Bot/src) para el navegador
+//   js/bot.js         el motor del bot (mismo código que Plantillas/Clínica_dental/BOT_dental-bot/src) para el navegador
 //   panel/index.html  el panel del bot (Bot/public/index.html) con acceso, vuelta a la web y el motor dentro
 //   assets/fuentes/   la letra del panel
-// Uso:  npm run construir        (BOT_DIR=<carpeta del bot> si no está en ../../Bot)
+// Uso:  npm run construir        (BOT_DIR=<carpeta del bot> si no está en ../BOT_dental-bot)
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..');
-const BOT = path.resolve(process.env.BOT_DIR || path.join(RAIZ, '..', '..', 'Bot'));
+const BOT = path.resolve(process.env.BOT_DIR || path.join(RAIZ, '..', 'BOT_dental-bot'));
 if (!fs.existsSync(path.join(BOT, 'src', 'app.js'))) { console.error(`No encuentro el bot en ${BOT} (pon BOT_DIR=...)`); process.exit(1); }
 
 const ADAPT = path.join(AQUI, 'adaptadores');

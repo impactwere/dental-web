@@ -24,7 +24,7 @@ vuelve a los datos de ejemplo.
 
 ## Cómo está hecho
 El código del bot no se copia a mano: `fuente/construir.mjs` lo empaqueta con esbuild desde la carpeta del bot
-(`../../Bot`, o `BOT_DIR=...`) cambiando solo lo que depende del servidor:
+(`../BOT_dental-bot`, o `BOT_DIR=...`) cambiando solo lo que depende del servidor:
 - `fuente/adaptadores/` — el «disco» (`node:fs` → localStorage) y sustitutos de `path`, `async_hooks` y `crypto`.
 - `fuente/config-navegador.js` — la ficha `negocio.json` sin variables de entorno.
 - `fuente/entrada.js` — atiende en la página las rutas `/api/...` del panel (las mismas que `src/server.js`).
@@ -46,4 +46,4 @@ git add -A && git commit -m "..." && git push
 2. Sus fotos en `assets/img/` (sustituyen a las provisionales; quitar los créditos que sobren).
 3. El panel de verdad es el del bot en su servidor (Render, con contraseña y WhatsApp oficial): el enlace
    «Panel de la clínica» de la cabecera pasa a apuntar a esa dirección y el chat de la web se cambia por el
-   botón de WhatsApp de su número. Seguir `General/ENTREGA-DE-UN-BOT.md`.
+   botón de WhatsApp de su número. Seguir `Información_general/Protocolos/ENTREGA-DE-UN-BOT.md`.
