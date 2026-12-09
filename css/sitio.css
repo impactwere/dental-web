@@ -254,6 +254,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .pie-rejilla{grid-template-columns:minmax(0,1fr)}.pie-hecho{text-align:left}
 }
 @media (max-width:640px){
+  .hechos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;font-size:13px;line-height:1.35;border-top:1px solid var(--linea);padding-top:16px}
+  .hechos li{padding:0 12px;border-left:1px solid var(--linea)}
+  .hechos li:first-child{padding-left:0;border-left:0}
+  .hechos b{font-size:1.2rem;margin-bottom:2px}
+  /* la foto se ve entera y la conversación de muestra cuelga de su borde de abajo, sin taparla */
+  .hero-foto{height:auto;min-height:0}
+  .hero-foto picture{display:block;aspect-ratio:4/5;height:auto}
+  .charla{position:relative;left:auto;bottom:auto;width:auto;margin:-96px 14px 0}
   body{font-size:16px}
   .cab-cita{display:none}
   .cab-panel{margin-left:auto}
