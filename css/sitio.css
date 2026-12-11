@@ -77,6 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cm{max-width:86%;padding:7px 10px;border-radius:10px;line-height:1.4;box-shadow:0 1px 0 #0000001a;background:#fff}
 .cm.yo{align-self:flex-end;background:var(--wa-bur);border-top-right-radius:3px}
 .cm.el{align-self:flex-start;border-top-left-radius:3px}
+.cm.nota{align-self:stretch;max-width:none;background:#fff8e1;color:#5b4a12;border:1px dashed #d9b84a;font-size:13.5px;border-radius:10px}.cm.nota a{color:inherit;font-weight:600}
 .cm-botones{display:flex;gap:6px;align-self:flex-start}
 .cm-botones span{background:#fff;color:#027eb5;font-weight:600;padding:6px 12px;border-radius:8px;box-shadow:0 1px 0 #0000001a}
 

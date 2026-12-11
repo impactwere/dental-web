@@ -51,6 +51,9 @@
     const caja = $('chatMsgs');
     let html = mensajes.length ? '' : '<p class="cm el">Hola 👋 Soy el asistente de la clínica. Pide cita, pregunta precios o escribe «mis citas». Te contesto al momento.</p>';
     html += mensajes.map((m) => burbuja(m, ultimoBot)).join('');
+    // en la demo nadie contesta cuando el asistente pasa el chat a una persona: se explica para que no parezca roto
+    const ult = mensajes[mensajes.length - 1];
+    if (!pendiente && !ocupado && ult && ult.dir === 'in' && mensajes.some((m) => m.dir !== 'in')) html += '<p class="cm nota" role="status">Demostración: el asistente ha pasado esta conversación a una persona del negocio, que la contestaría desde el <a href="panel/">panel</a> (en «Atención»). </p><div class="cm-acc"><button type="button" data-nuevo>Empezar de nuevo</button></div>';
     if (pendiente) html += `<p class="cm yo">${fmt(pendiente)}</p>`;
     if (ocupado) html += '<div class="escribiendo" aria-label="Escribiendo"><i></i><i></i><i></i></div>';
     caja.innerHTML = html;
@@ -75,6 +78,7 @@
   }
   $('chatMsgs').onclick = (e) => {
     const l = e.target.closest('[data-lista]'); if (l) return abrirLista(l.dataset.lista);
+    if (e.target.closest('[data-nuevo]')) { $('chatNuevo').click(); return; }
     const b = e.target.closest('button[data-id]'); if (b) enviar({ id: b.dataset.id, titulo: b.dataset.titulo }, b.dataset.titulo);
   };
   $('chatSug').onclick = (e) => { const b = e.target.closest('button'); if (b) enviar({ texto: b.textContent }, b.textContent); };
