@@ -286,3 +286,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* objetivos táctiles de al menos 40 px (memoria de webs): la marca y el botón del menú, que en 320 px se encogía */
 .cab .marca{min-height:44px}
 .menu-boton{flex-shrink:0}
+/* en el móvil la franja va en una línea: «Web de ejemplo de ImpactWere · Ver todas las plantillas» */
+@media (max-width:600px){.aviso-demo .aviso-largo{display:none}.aviso-demo{padding-block:0}}
+@media (pointer:fine){.aviso-demo a{padding:2px 0}}
