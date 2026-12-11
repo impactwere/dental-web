@@ -95,5 +95,7 @@
     (foco && document.contains(foco) ? foco : $('chatFlotante')).focus?.();
   }
   $('chatCerrar').onclick = cerrar;
+  // empezar de nuevo: otro número de prueba, como alguien que escribe por primera vez (lo de antes sigue en el panel)
+  $('chatNuevo')?.addEventListener('click', () => { localStorage.removeItem(CLAVE_TEL); tel = ''; mensajes = []; huella = ''; pintar(); $('chatTexto').focus(); });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-chat]'); if (b) { e.preventDefault(); abrir(b.dataset.texto || ''); } });
 })();
