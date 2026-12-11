@@ -237,7 +237,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cab-fila{gap:14px}
 }
 @media (max-width:960px){
-  .menu{position:fixed;inset:72px 0 0;flex-direction:column;align-items:stretch;gap:4px;padding:20px var(--lado);background:var(--fondo);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s var(--ease),visibility .2s}
+  .menu{position:fixed;inset:100% 0 auto;height:100vh;height:100dvh;overflow-y:auto;/* la barra (backdrop-filter) es su caja: el menú va justo debajo y ocupa la pantalla */flex-direction:column;align-items:stretch;gap:4px;padding:20px var(--lado);background:var(--fondo);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s var(--ease),visibility .2s}
   .menu.abierto{opacity:1;visibility:visible;transform:none}
   .menu a{font-size:1.3rem;min-height:56px;padding:0 8px;border-bottom:1px solid var(--linea);border-radius:0}
   .menu .menu-panel{margin:16px 0 0;justify-content:center;border-radius:999px;border:1.5px solid var(--linea)}
@@ -278,3 +278,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* franja de arriba: dice desde el primer vistazo que es una web de ejemplo (igual en todas las webs de ejemplo) */
+.aviso-demo{background:#15191c;color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:6px 16px}
+.aviso-demo b{color:#ffd479}
+.aviso-demo a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:6px;display:inline-block;padding:11px 0}
+/* objetivos táctiles de al menos 40 px (memoria de webs): la marca y el botón del menú, que en 320 px se encogía */
+.cab .marca{min-height:44px}
+.menu-boton{flex-shrink:0}
