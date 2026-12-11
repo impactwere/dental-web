@@ -54,6 +54,8 @@ await build({
 let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8');
 const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`El panel ha cambiado: no encuentro ${que}`); h = h.replace(de, a); };
 h = h.replaceAll('url(/fuentes/', 'url(../assets/fuentes/');
+// W0008 y W0017 en la demo: 40 px para el dedo en el móvil y chips de 11 px (el panel base usa 36 px y 10,5 px)
+cambia('</head>', '<style>.chip-pas,.chip-sig{font-size:11px!important}@media (max-width:720px),(pointer:coarse){.btn,#nuevo,.volver,.sug,#soy,.gr-b{min-height:40px}.volver{min-width:40px}}</style>\n</head>', 'el final de la cabecera');
 cambia('<title>Citas por WhatsApp y panel</title>', '<title>Panel de la clínica · Sonrisa Alcarria</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../css/acceso.css">', 'el título');
 cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" href="../" title="Volver a la web de la clínica" aria-label="Volver a la web de la clínica">←</a>', 'la cabecera');
 cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
