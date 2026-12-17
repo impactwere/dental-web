@@ -51,7 +51,8 @@ await build({
 });
 
 // --- el panel ----------------------------------------------------------------------------------
-let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8');
+// En Windows, con core.autocrlf, el panel llega con CRLF: se pasa a LF para que los textos que se buscan encajen
+let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
 const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`El panel ha cambiado: no encuentro ${que}`); h = h.replace(de, a); };
 h = h.replaceAll('url(/fuentes/', 'url(../assets/fuentes/');
 // W0008 y W0017 en la demo: 40 px para el dedo en el móvil y chips de 11 px (el panel base usa 36 px y 10,5 px)
