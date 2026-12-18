@@ -776,7 +776,7 @@ function vistaRecordatorios() {
   }
   return h;
 }
-const TIPO_AV = { queja: ['Queja', 'mal'], humano: ['Quiere hablar con vosotros', 'av'], cancelacion: ['Cancelación de última hora', 'mal'], cierre: ['Día cerrado con citas', 'mal'], envio: ['Mensaje no entregado', 'mal'] };
+const TIPO_AV = { queja: ['Queja', 'mal'], humano: ['Quiere hablar con vosotros', 'av'], cancelacion: ['Cancelación de última hora', 'mal'], cierre: ['Día cerrado con citas', 'mal'], envio: ['Mensaje no entregado', 'mal'], privacidad: ['Pide borrar sus datos', 'mal'] };
 function cajaAviso(a) {
   const [nombre, clase] = TIPO_AV[a.tipo] || ['Aviso', 'av'];
   const enPausa = a.tipo === 'humano' && !a.resuelto && datos.derivados.some((d) => d.tel === a.tel);
