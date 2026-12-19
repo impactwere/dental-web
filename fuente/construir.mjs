@@ -62,6 +62,21 @@ cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" hr
 cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
 // el motor del bot va antes que el código del panel: sus fetch('/api/...') los atiende él
 cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n<script src="../js/acceso.js"></script>\n<script>', 'el código del panel');
+// la burbuja de ayuda solo repite el aria-label de cada elemento: los lectores de pantalla no la necesitan (axe aria-tooltip-name)
+cambia("tip.setAttribute('role', 'tooltip');", "tip.setAttribute('aria-hidden', 'true');", 'la burbuja de ayuda');
+// enlace legal en el pie del panel (lista de publicación L2)
+cambia('</main>\n', '</main>\n<footer class="pie-panel">Demostración de ImpactWere · <a href="../legal.html">Aviso legal y privacidad</a> · <a href="../legal.html#almacenamiento">Qué se guarda en este navegador</a></footer>\n', 'el final del contenido');
+// política de seguridad (CSP): los scripts en línea del panel pasan a archivos propios; los estilos en línea se quedan
+// porque el panel base usa atributos style="" (riesgo bajo; scripts y conexiones siguen cerrados)
+fs.mkdirSync(path.join(RAIZ, 'panel'), { recursive: true });
+let nScripts = 0;
+h = h.replace(/<script( id="([a-z-]+)")?>\n?([\s\S]*?)<\/script>/g, (m, _a, id, codigo) => {
+  const nombre = id ? `${id}.js` : 'panel.js'; nScripts++;
+  fs.writeFileSync(path.join(RAIZ, 'panel', nombre), `// generado por fuente/construir.mjs a partir de Bot/public/index.html: no editar aquí\n${codigo}`);
+  return `<script src="${nombre}"></script>`;
+});
+if (nScripts !== 2) throw new Error(`El panel ha cambiado: esperaba 2 scripts en línea y hay ${nScripts}`);
+cambia('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">\n<meta name="referrer" content="strict-origin-when-cross-origin">`, 'la cabecera charset');
 fs.mkdirSync(path.join(RAIZ, 'panel'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'panel', 'index.html'), `<!-- generado por fuente/construir.mjs a partir de Bot/public/index.html: no editar aquí -->\n${h}`);
 
