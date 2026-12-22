@@ -1,4 +1,5 @@
 // Construye lo que publica GitHub Pages a partir del bot dental:
+//   js/dientes.js     la boca en 3D de la portada y de los tratamientos (fuente/diseno/, con three.js)
 //   js/bot.js         el motor del bot (mismo código que Plantillas/Clínica_dental/BOT_dental-bot/src) para el navegador
 //   panel/index.html  el panel del bot (Bot/public/index.html) con acceso, vuelta a la web y el motor dentro
 //   assets/fuentes/   la letra del panel
@@ -50,12 +51,18 @@ await build({
   plugins: [navegador], logLevel: 'warning',
 });
 
+// --- la portada y los tratamientos en 3D (fuente/diseno) -------------------------------------------
+await build({ entryPoints: [path.join(AQUI, 'diseno', 'dientes.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', outfile: path.join(RAIZ, 'js', 'dientes.js'), logLevel: 'warning' });
+
 // --- el panel ----------------------------------------------------------------------------------
 // En Windows, con core.autocrlf, el panel llega con CRLF: se pasa a LF para que los textos que se buscan encajen
 let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
 const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`El panel ha cambiado: no encuentro ${que}`); h = h.replace(de, a); };
 h = h.replaceAll('url(/fuentes/', 'url(../assets/fuentes/');
 // W0008 y W0017 en la demo: 40 px para el dedo en el móvil y chips de 11 px (el panel base usa 36 px y 10,5 px)
+// vino y coral, los de la web, desde el primer pintado (y también cuando el panel lee la ficha)
+cambia('</head>', '<style>:root{--azul:#8a1f2b;--azul2:#3b0b12;--amarillo:#f26d5b}</style>\n</head>', 'los colores');
+h = h.replace("document.documentElement.style.setProperty('--azul', m.color)", "document.documentElement.style.setProperty('--azul', '#8a1f2b')").replace("document.documentElement.style.setProperty('--azul2', m.color2)", "document.documentElement.style.setProperty('--azul2', '#3b0b12')").replace("document.documentElement.style.setProperty('--amarillo', m.acento)", "document.documentElement.style.setProperty('--amarillo', '#f26d5b')");
 cambia('</head>', '<style>.chip-pas,.chip-sig{font-size:11px!important}@media (max-width:720px),(pointer:coarse){.btn,#nuevo,.volver,.sug,#soy,.gr-b{min-height:40px}.volver{min-width:40px}}</style>\n</head>', 'el final de la cabecera');
 cambia('<title>Citas por WhatsApp y panel</title>', '<title>Panel de la clínica · Sonrisa Alcarria</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../css/acceso.css">', 'el título');
 cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" href="../" title="Volver a la web de la clínica" aria-label="Volver a la web de la clínica">←</a>', 'la cabecera');

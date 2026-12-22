@@ -8,8 +8,9 @@ conversaciones, «no entendidos», estadísticas y registro de operaciones).
 > Las fotos son provisionales de Wikimedia Commons (créditos en el pie) hasta tener las de la clínica.
 
 ## Qué tiene
-- **`index.html`** — la web: portada, tratamientos y precios, cómo funciona la cita por WhatsApp, niños y miedo
-  al dentista, ortodoncia e implantes, equipo, preguntas, horario y cómo llegar. Cada precio o doctor abre el chat
+- **`index.html`** — la web: una boca de porcelana en 3D que dice qué se le hace a cada diente, tratamientos y precios que
+  se ven en la boca, la cita por WhatsApp a cualquier hora, el tono del blanqueamiento, equipo, niños y miedo al dentista,
+  preguntas, horario y cómo llegar. Cada precio o doctor abre el chat
   con la frase ya escrita («Quiero una limpieza con Carla»).
 - **Chat de WhatsApp de la web** — es el **bot real** de la plantilla dental (el mismo código que
   `impactwere/dental-bot`) funcionando dentro del navegador: busca huecos, reserva, cambia y cancela citas,
@@ -28,6 +29,9 @@ El código del bot no se copia a mano: `fuente/construir.mjs` lo empaqueta con e
 - `fuente/adaptadores/` — el «disco» (`node:fs` → localStorage) y sustitutos de `path`, `async_hooks` y `crypto`.
 - `fuente/config-navegador.js` — la ficha `negocio.json` sin variables de entorno.
 - `fuente/entrada.js` — atiende en la página las rutas `/api/...` del panel (las mismas que `src/server.js`).
+- `fuente/diseno/` — las piezas en 3D (three.js): `dientes.js` lleva la portada («Toca el diente que te preocupa») y la boca de los
+  tratamientos, y `arcada.js` hace las 14 piezas. Se empaquetan en `js/`. Si el navegador no puede con el 3D se ven
+  `assets/img/portada-boca.webp` y `tratamientos-boca.webp`: si cambia la escena, hay que volver a capturarlas.
 
 Salen `js/bot.js` (el motor, ~90 KB) y `panel/index.html` (generado a partir de `Bot/public/index.html`: **no
 editarlo aquí**). Si cambia el bot dental (en la base común `plantilla-citas` y `python oficios.py`), se vuelve a

@@ -52,3 +52,7 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
 ## Notas propias
 
 (Apunta aquí lo que aprendas de este repositorio que no esté en el código: decisiones, cuentas, trampas.)
+
+- **Diseño (diciembre de 2026):** la boca en 3D está en `fuente/diseno/`; `npm run construir` la empaqueta en `js/dientes.js`.
+  Si cambia, hay que volver a capturar `assets/img/portada-boca.webp`, `tratamientos-boca.webp` (sin 3D) y `portada.webp` (al compartir).
+- three.js no recompila un material al pasarlo a transparente: hay que poner `needsUpdate = true` (pasó con la corona del implante).

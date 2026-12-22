@@ -17,6 +17,21 @@
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) ponMenu(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (menu.classList.contains('abierto')) ponMenu(false); else if (!$('chat').hidden) cerrar(); } });
 
+  // en el móvil, el botón flotante espera a que se pase la portada
+  const portada = document.querySelector('main > section');
+  if (portada) new IntersectionObserver(([e]) => document.body.classList.toggle('en-portada', e.isIntersecting && e.boundingClientRect.bottom > innerHeight * 0.55), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(portada);
+
+  // la guía de tonos: al elegir un diente, dice qué tono es
+  document.querySelector('.guia')?.addEventListener('change', (e) => { $('tonoDice').querySelector('b').textContent = `Tono ${e.target.value} de 10.`; });
+
+  // el ejemplo de conversación: los mensajes van llegando y el reloj avanza con ellos
+  const hilo = $('hilo');
+  if (hilo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hilo.classList.add('espera'); const ms = [...hilo.children];
+    const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); ms.forEach((m, i) => setTimeout(() => { m.classList.add('llega'); $('reloj').textContent = m.dataset.hora; }, 300 + i * 1100)); }, { threshold: 0.35 });
+    o.observe(hilo);
+  } else if (hilo) $('reloj').textContent = '23:05';
+
   // ---- chat
   const CLAVE_TEL = 'dental-web-tel';
   const SUG = ['¿Cuánto cuesta una limpieza?', 'Quiero cita para revisión', 'Primera visita de ortodoncia', '¿Financiáis los tratamientos?', 'Mis citas', '¿Atendéis a niños?'];
