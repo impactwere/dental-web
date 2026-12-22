@@ -1,4 +1,5 @@
 // Construye lo que publica GitHub Pages a partir del bot dental:
+//   js/dientes.js     la boca en 3D de la portada y de los tratamientos (fuente/diseno/, con three.js)
 //   js/bot.js         el motor del bot (mismo código que Plantillas/Clínica_dental/BOT_dental-bot/src) para el navegador
 //   panel/index.html  el panel del bot (Bot/public/index.html) con acceso, vuelta a la web y el motor dentro
 //   assets/fuentes/   la letra del panel
@@ -49,6 +50,9 @@ await build({
   banner: { js: '/* Bot de citas de ImpactWere (demo en el navegador). Datos de demostración inventados. */\nvar process={env:{},pid:1};var Buffer={from:(s)=>String(s)};' },
   plugins: [navegador], logLevel: 'warning',
 });
+
+// --- la portada y los tratamientos en 3D (fuente/diseno) -------------------------------------------
+await build({ entryPoints: [path.join(AQUI, 'diseno', 'dientes.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', outfile: path.join(RAIZ, 'js', 'dientes.js'), logLevel: 'warning' });
 
 // --- el panel ----------------------------------------------------------------------------------
 // En Windows, con core.autocrlf, el panel llega con CRLF: se pasa a LF para que los textos que se buscan encajen
