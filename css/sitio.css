@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 /* cabecera: la mecánica; el aspecto lo da cada web */
 .cab{position:relative;z-index:50}
 .cab-fila{display:flex;align-items:center;gap:20px;min-height:72px}
-.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-family:var(--f-tit);font-size:1.25rem;line-height:1}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-family:var(--f-tit);font-size:1.3rem;line-height:1}
 .marca svg{width:28px;height:28px;fill:currentColor;flex:none}
 .menu{display:flex;align-items:center;gap:4px;margin-left:auto}
 .menu a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;text-decoration:none;font-size:16px}
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 /* preguntas y horario: estructura sin adorno */
 .faq details{border-bottom:1px solid var(--linea)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:12px 0;font-size:1.12rem;font-weight:600}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:12px 0;font-size:17px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";width:11px;height:11px;flex:none;margin-right:4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s var(--curva)}
 .faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
@@ -77,11 +77,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .horario th{font-weight:600;padding-right:20px}
 
 /* pie */
-.pie{padding-block:40px 32px;font-size:15px}
+.pie{padding-block:40px 32px;font-size:14px}
 .pie a{text-underline-offset:3px}
 .pie nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .pie nav a,.pie-hecho a{display:inline-flex;align-items:center;min-height:44px}
-.pie-legal{font-size:13px;line-height:1.6;margin-top:20px}
+.pie-legal{font-size:14px;line-height:1.6;margin-top:20px}
 .pie-legal a{text-decoration:underline}
 
 /* piezas interactivas: el lienzo ocupa su caja; la imagen de reserva se ve hasta que arranca (y si no hay WebGL) */
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .chat-flotante:hover{transform:scale(1.05)}.chat-flotante:active{transform:scale(.95)}
 .chat-abierto .chat-flotante{display:none}
 /* W0058: en el móvil, mientras se ve la portada (que ya tiene su botón), el flotante no tapa nada */
-@media (max-width:640px){.chat-flotante{transition:transform .25s var(--curva),visibility .25s}.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
+@media (max-width:640px),(max-height:480px){.chat-flotante{transition:transform .25s var(--curva),visibility .25s}.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
 .chat{position:fixed;right:20px;bottom:20px;z-index:90;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100svh - 80px));color:#13232b}
 .chat-caja{position:relative;height:100%;display:flex;flex-direction:column;background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 32px 72px -24px #000a,0 0 0 1px #0000001a;font:400 15px/1.45 var(--f-txt)}
 @media (prefers-reduced-motion:no-preference){.chat:not([hidden]) .chat-caja{animation:chat-sube .35s var(--curva)}}
@@ -168,14 +168,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
   --menu-fondo:#f26d5b;--menu-tinta:#3b0b12;--menu-linea:#3b0b1233;
 }
 h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98}
-h2{font-size:clamp(2.3rem,1.5rem + 3.2vw,4.2rem)}
+h2{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.8rem)}
 .btn-2{color:var(--vino);background:none}
 @media (hover:hover){.btn:hover{background:#5c1620}.btn-2:hover{background:var(--vino);color:#fff}}
 
 .cab{position:absolute;left:0;right:0}
 .cab-fila{min-height:76px;max-width:none}
 .marca{font-weight:800;letter-spacing:-.02em;font-size:1.3rem}
-.marca small{display:block;font:500 .84rem/1.2 var(--f-txt);letter-spacing:0;margin-top:3px}
+.marca small{display:block;font:500 14px/1.2 var(--f-txt);letter-spacing:0;margin-top:3px}
 .marca svg{width:30px;height:30px}
 .menu a{font-weight:500}
 .cab-cita{min-height:46px;padding:0 20px;font-size:16px}
@@ -190,8 +190,8 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.2vw,4.2rem)}
 .hero-texto{position:absolute;left:50%;bottom:clamp(28px,10.5svh,112px);transform:translateX(-50%);width:min(620px,42vw);text-align:center;display:grid;justify-items:center;gap:18px;pointer-events:none}
 .hero-texto .btn{pointer-events:auto}
 h1{font-size:clamp(2.4rem,min(5vw,9.2svh),5.4rem)}
-.dice{font-size:1.12rem;line-height:1.45;min-height:4.4em;max-width:25em;font-weight:500}
-.dice b{display:block;font:800 1.35rem/1.2 var(--f-tit);letter-spacing:-.02em;margin-bottom:4px}
+.dice{font-size:17px;line-height:1.45;min-height:4.4em;max-width:25em;font-weight:500}
+.dice b{display:block;font:800 1.3rem/1.2 var(--f-tit);letter-spacing:-.02em;margin-bottom:4px}
 .dice span{display:block}
 @media (prefers-reduced-motion:no-preference){.dice.nuevo{animation:dice .4s var(--curva)}@keyframes dice{from{opacity:0;transform:translateY(10px)}}}
 
@@ -205,7 +205,7 @@ h1{font-size:clamp(2.4rem,min(5vw,9.2svh),5.4rem)}
 .tratas-lista h2{max-width:9em;margin-bottom:9svh}
 .trata{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 20px;width:100%;min-height:23svh;align-content:center;padding:14px 0;color:#8a5f64;transition:color .3s}
 .trata-n{font:800 clamp(1.9rem,1.2rem + 2.3vw,3.4rem)/1 var(--f-tit);letter-spacing:-.035em}
-.trata-p{font:700 1.15rem/1.2 var(--f-tit);white-space:nowrap}
+.trata-p{font:700 17px/1.2 var(--f-tit);white-space:nowrap}
 .trata-d{grid-column:1/-1;max-width:34em}
 .trata.mirada,.trata:hover{color:var(--vino)}
 .tratas-nota{margin-top:6svh;font-weight:600;max-width:34em}
@@ -214,12 +214,12 @@ h1{font-size:clamp(2.4rem,min(5vw,9.2svh),5.4rem)}
 .noche{background:var(--vino);color:#fff;--foco:#fff}
 .noche-fila{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,7vw,120px);align-items:center;padding-block:clamp(80px,15svh,160px)}
 .reloj{font:900 clamp(6rem,17vw,16rem)/.8 var(--f-tit);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--coral);margin-left:-.05em}
-.noche h2{margin:clamp(24px,4svh,44px) 0 18px;max-width:9em;font-size:clamp(2rem,1.4rem + 2.2vw,3.3rem)}
+.noche h2{margin:clamp(24px,4svh,44px) 0 18px;max-width:9em;font-size:clamp(2.1rem,1.4rem + 2.6vw,3.8rem)}
 .noche h2 + p{max-width:32em;margin-bottom:28px;color:#f6dcd8}
 .noche .btn{background:#fff;color:var(--vino)}
 @media (hover:hover){.noche .btn:hover{background:var(--coral)}}
 .hilo{display:flex;flex-direction:column;gap:12px}
-.hilo .cm{font-size:1.12rem;line-height:1.42;padding:14px 18px;border-radius:20px;max-width:23em;box-shadow:none}
+.hilo .cm{font-size:17px;line-height:1.42;padding:14px 18px;border-radius:20px;max-width:23em;box-shadow:none}
 .hilo .cm.yo{border-bottom-right-radius:5px;border-top-right-radius:20px}.hilo .cm.el{border-top-left-radius:20px;border-bottom-left-radius:5px}
 .hilo.espera .cm{opacity:0;transform:translateY(14px) scale(.97);transform-origin:0 100%;transition:opacity .3s,transform .45s var(--curva)}
 .hilo.espera .cm.yo{transform-origin:100% 100%}
@@ -229,7 +229,7 @@ h1{font-size:clamp(2.4rem,min(5vw,9.2svh),5.4rem)}
 .tono-sec{background:#f8e0d9;padding-block:clamp(88px,15svh,160px)}
 .tono-sec h2{max-width:10em}
 .guia{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:clamp(28px,5svh,52px) 0 36px}
-.tono{display:grid;justify-items:center;gap:26px;cursor:pointer;position:relative;padding-bottom:10px;font:700 1.05rem/1 var(--f-tit)}
+.tono{display:grid;justify-items:center;gap:26px;cursor:pointer;position:relative;padding-bottom:10px;font:700 17px/1 var(--f-tit)}
 .tono::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:var(--vino);z-index:1}
 .tono:first-child::before{border-radius:8px 0 0 8px}.tono:last-child::before{border-radius:0 8px 8px 0}
 .tono input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
@@ -241,37 +241,37 @@ h1{font-size:clamp(2.4rem,min(5vw,9.2svh),5.4rem)}
 .tono:has(:focus-visible){outline:3px solid var(--vino);outline-offset:4px}
 .tono-pie{display:grid;grid-template-columns:1fr 1fr auto;gap:20px 48px;align-items:center}
 .tono-pie p{max-width:34em}
-#tonoDice{font-size:1.2rem}
+#tonoDice{font-size:17px}
 
 /* 5 · quién te atiende */
 .equipo{background:var(--coral);padding-block:clamp(88px,17svh,180px)}
 .frase{font:800 clamp(2.1rem,1.1rem + 4.3vw,5.4rem)/1.06 var(--f-tit);letter-spacing:-.04em;max-width:17em;text-wrap:pretty}
 .frase button{font:inherit;letter-spacing:inherit;background:#fff;color:var(--vino);border-radius:.32em;padding:0 .2em .06em;transition:transform .3s var(--curva),background-color .2s,color .2s}
 @media (hover:hover){.frase button:hover{background:var(--vino);color:#fff;transform:translateY(-.06em) rotate(-1.2deg)}}
-.frase-pie{margin-top:32px;font-size:1.12rem;font-weight:500}
+.frase-pie{margin-top:32px;font-size:17px;font-weight:500}
 
 /* 6 · miedo y niños */
 .miedo{display:grid;grid-template-columns:3fr 2fr;align-items:stretch}
 .miedo img{width:100%;height:100%;min-height:min(78svh,720px);object-fit:cover;object-position:60% 40%}
 .miedo-texto{padding:clamp(48px,7vw,96px) var(--lado) clamp(48px,7vw,96px) clamp(28px,4vw,72px);display:grid;align-content:center;justify-items:start;gap:18px}
-.miedo-texto h2{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.6rem)}
+.miedo-texto h2{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.8rem)}
 .miedo-texto .btn{margin-top:10px}
 
 /* 7 · dudas */
 .dudas{padding-block:clamp(80px,14svh,150px)}
 .dudas-fila{display:grid;grid-template-columns:1fr 1.7fr;gap:24px clamp(32px,6vw,100px);align-items:start}
-.faq summary{font-family:var(--f-tit);font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
+.faq summary{font-family:var(--f-tit);font-weight:700;font-size:1.3rem;letter-spacing:-.01em}
 
 /* 8 · visita */
 .visita{display:grid;grid-template-columns:1fr 1fr;background:#fbeeea}
 .visita-texto{padding:clamp(56px,8vw,112px) clamp(28px,5vw,80px) clamp(56px,8vw,112px) var(--lado);display:grid;gap:24px;align-content:center}
-.visita h2{font-size:clamp(2.1rem,1.4rem + 2.4vw,3.6rem)}
+.visita h2{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.8rem)}
 .visita img{width:100%;height:100%;object-fit:cover;min-height:min(70svh,640px)}
 @media (min-width:1500px){.visita-texto,.tratas-lista,.miedo-texto{max-width:760px}}
 
 .pie{background:var(--coral);padding-block:56px 40px}
 .pie-fila{display:grid;gap:14px}
-.pie-marca{font:900 clamp(3rem,12.4vw,12.5rem)/.8 var(--f-tit);letter-spacing:-.065em;margin:0 0 20px -.04em;white-space:nowrap}
+.pie-marca{font:900 clamp(1.8rem,12.2vw,12.5rem)/.8 var(--f-tit);letter-spacing:-.065em;margin:0 0 20px -.04em;white-space:nowrap}
 
 @media (max-width:960px){
   .tratas{grid-template-columns:1fr}
