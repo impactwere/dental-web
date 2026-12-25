@@ -85,6 +85,7 @@ h = h.replace(/<script( id="([a-z-]+)")?>\n?([\s\S]*?)<\/script>/g, (m, _a, id, 
 if (nScripts !== 2) throw new Error(`El panel ha cambiado: esperaba 2 scripts en línea y hay ${nScripts}`);
 cambia('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">\n<meta name="referrer" content="strict-origin-when-cross-origin">`, 'la cabecera charset');
 fs.mkdirSync(path.join(RAIZ, 'panel'), { recursive: true });
+h = h.replace(/(<meta http-equiv="Content-Security-Policy"[^>]*>)/, '$1\n<script src="../js/marco.js"></script>'); // marcos ajenos, https y guardado bloqueado
 fs.writeFileSync(path.join(RAIZ, 'panel', 'index.html'), `<!-- generado por fuente/construir.mjs a partir de Bot/public/index.html: no editar aquí -->\n${h}`);
 
 fs.mkdirSync(path.join(RAIZ, 'assets', 'fuentes'), { recursive: true });
