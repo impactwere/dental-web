@@ -67,6 +67,8 @@ cambia('</head>', '<style>.chip-pas,.chip-sig{font-size:11px!important}@media (m
 cambia('<title>Citas por WhatsApp y panel</title>', '<title>Panel de la clínica · Sonrisa Alcarria</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../css/acceso.css">', 'el título');
 cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" href="../" title="Volver a la web de la clínica" aria-label="Volver a la web de la clínica">←</a>', 'la cabecera');
 cambia('<span class="chip">Datos de demostración</span>', '<span class="chip">Demostración · los datos viven en este navegador</span>', 'el aviso de demostración');
+// en el teléfono y la tableta: campos de 16 px (el iPhone amplía la página al tocar uno más pequeño), botones que se aciertan y una cabecera que cabe
+cambia('</head>', '<style>@media (max-width:1100px),(pointer:coarse){#soy,#texto{font-size:16px!important}.ver{min-height:32px}}@media (min-width:701px) and (max-width:1000px){.barra .chip,.barra .sub{display:none}}</style>\n</head>', 'el final de la cabecera');
 // el motor del bot va antes que el código del panel: sus fetch('/api/...') los atiende él
 cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n<script src="../js/acceso.js"></script>\n<script>', 'el código del panel');
 // la burbuja de ayuda solo repite el aria-label de cada elemento: los lectores de pantalla no la necesitan (axe aria-tooltip-name)
